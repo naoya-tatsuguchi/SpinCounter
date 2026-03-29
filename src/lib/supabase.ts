@@ -7,6 +7,14 @@ export function isSupabaseConfigured(): boolean {
   return Boolean(url && anon);
 }
 
+/** 未設定時にユーザーへ見せる説明（本番はホスティングの環境変数を案内） */
+export function supabaseMissingEnvMessage(): string {
+  if (import.meta.env.PROD) {
+    return 'Supabase の環境変数が本番ビルドに含まれていません。Vercel の Project → Settings → Environment Variables に VITE_SUPABASE_URL と VITE_SUPABASE_ANON_KEY を設定し、保存後に再デプロイ（Redeploy）してください。ローカルの .env は Git に含まれず、デプロイ先では使われません。';
+  }
+  return 'Supabase が未設定です。プロジェクト直下に .env を作成し、VITE_SUPABASE_URL と VITE_SUPABASE_ANON_KEY を設定してください。';
+}
+
 let client: SupabaseClient | null = null;
 
 export function getSupabase(): SupabaseClient {

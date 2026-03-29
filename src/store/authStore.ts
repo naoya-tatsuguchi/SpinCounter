@@ -1,5 +1,5 @@
 import { create } from 'zustand';
-import { getSupabase, isSupabaseConfigured } from '../lib/supabase';
+import { getSupabase, isSupabaseConfigured, supabaseMissingEnvMessage } from '../lib/supabase';
 import { useRecordsStore } from './recordsStore';
 import { useFavoritesStore } from './favoritesStore';
 import { useRecentInputsStore } from './recentInputsStore';
@@ -56,9 +56,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
 
   login: async (email, password) => {
     if (!isSupabaseConfigured()) {
-      throw new Error(
-        'Supabase が未設定です。プロジェクト直下に .env を作成し、VITE_SUPABASE_URL と VITE_SUPABASE_ANON_KEY を設定してください。'
-      );
+      throw new Error(supabaseMissingEnvMessage());
     }
     const { data, error } = await getSupabase().auth.signInWithPassword({
       email: email.trim().toLowerCase(),
@@ -72,9 +70,7 @@ export const useAuthStore = create<AuthStore>((set) => ({
 
   register: async (email, password) => {
     if (!isSupabaseConfigured()) {
-      throw new Error(
-        'Supabase が未設定です。プロジェクト直下に .env を作成し、VITE_SUPABASE_URL と VITE_SUPABASE_ANON_KEY を設定してください。'
-      );
+      throw new Error(supabaseMissingEnvMessage());
     }
     const em = email.trim().toLowerCase();
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {

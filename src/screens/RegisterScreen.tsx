@@ -85,7 +85,15 @@ export const RegisterScreen: React.FC = () => {
         </Typography>
         {!isSupabaseConfigured() && (
           <Alert severity="warning" sx={{ mb: 2 }}>
-            先に <code>.env</code> に Supabase の URL と anon キーを設定してください。
+            {import.meta.env.PROD ? (
+              <>
+                本番では Vercel の <strong>Settings → Environment Variables</strong> に{' '}
+                <code>VITE_SUPABASE_URL</code> と <code>VITE_SUPABASE_ANON_KEY</code> を追加し、
+                <strong>再デプロイ</strong>してください。
+              </>
+            ) : (
+              <>先に <code>.env</code> に Supabase の URL と anon キーを設定してください。</>
+            )}
           </Alert>
         )}
         {err && (

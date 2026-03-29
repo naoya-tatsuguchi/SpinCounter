@@ -32,9 +32,16 @@ interface Props {
   onClick?: () => void;
   /** 履歴一覧などで回転数を左側に大きく表示 */
   emphasizeRotation?: boolean;
+  /** 記録の詳細など、回転数を一覧よりさらに大きく表示（emphasizeRotation が true のときのみ有効） */
+  emphasizeRotationLarge?: boolean;
 }
 
-export const RecordCard: React.FC<Props> = ({ record, onClick, emphasizeRotation }) => {
+export const RecordCard: React.FC<Props> = ({
+  record,
+  onClick,
+  emphasizeRotation,
+  emphasizeRotationLarge,
+}) => {
   const theme = useTheme();
   const c = getRotationAccentColor(record.rotation_count);
   const br = theme.shape.borderRadius;
@@ -55,30 +62,52 @@ export const RecordCard: React.FC<Props> = ({ record, onClick, emphasizeRotation
   );
 
   const body = emphasizeRotation ? (
-    <CardContent sx={{ pl: 2.25, '&:last-child': { pb: 2 } }}>
-      <Stack direction="row" alignItems="flex-start" spacing={1.5}>
+    <CardContent sx={{ pl: 2.25, '&:last-child': { pb: emphasizeRotationLarge ? 2.5 : 2 } }}>
+      <Stack
+        direction="row"
+        alignItems="flex-start"
+        spacing={emphasizeRotationLarge ? 2 : 1.5}
+      >
         <Box
           sx={{
             flexShrink: 0,
-            width: 76,
-            py: 1,
-            px: 0.5,
+            width: emphasizeRotationLarge ? 108 : 76,
+            py: emphasizeRotationLarge ? 1.5 : 1,
+            px: emphasizeRotationLarge ? 1 : 0.5,
             borderRadius: `${Math.max(10, r - 2)}px`,
             textAlign: 'center',
             bgcolor: `${c}18`,
-            border: '1.5px solid',
+            border: emphasizeRotationLarge ? '2px solid' : '1.5px solid',
             borderColor: c,
+            boxShadow: emphasizeRotationLarge ? `0 8px 24px ${c}33` : undefined,
           }}
         >
           <Typography
             component="span"
-            variant="h5"
+            variant={emphasizeRotationLarge ? 'h3' : 'h5'}
             fontWeight={900}
-            sx={{ color: c, lineHeight: 1.1, display: 'block' }}
+            sx={{
+              color: c,
+              lineHeight: 1.05,
+              display: 'block',
+              ...(emphasizeRotationLarge && {
+                fontSize: { xs: '2.125rem', sm: '2.5rem' },
+                letterSpacing: '-0.03em',
+              }),
+            }}
           >
             {record.rotation_count}
           </Typography>
-          <Typography variant="caption" color="text.secondary" sx={{ fontWeight: 700, fontSize: 10 }}>
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{
+              fontWeight: 700,
+              fontSize: emphasizeRotationLarge ? 12 : 10,
+              display: 'block',
+              mt: emphasizeRotationLarge ? 0.25 : 0,
+            }}
+          >
             回/千円
           </Typography>
         </Box>

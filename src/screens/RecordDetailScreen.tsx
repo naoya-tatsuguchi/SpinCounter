@@ -117,7 +117,7 @@ export const RecordDetailScreen: React.FC = () => {
           pb: 'max(32px, calc(16px + env(safe-area-inset-bottom, 0px)))',
         }}
       >
-        <RecordCard record={record} />
+        <RecordCard record={record} emphasizeRotation emphasizeRotationLarge />
         <Stack direction="row" spacing={1} sx={{ mt: 2 }}>
           <Button variant="outlined" fullWidth onClick={() => void toggleFavorite()}>
             {fav ? 'お気に入り解除' : 'お気に入りに追加'}

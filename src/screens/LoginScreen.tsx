@@ -83,8 +83,19 @@ export const LoginScreen: React.FC = () => {
         </Typography>
         {!isSupabaseConfigured() && (
           <Alert severity="warning" sx={{ mb: 2 }}>
-            開発・デプロイ前に <code>.env</code> に <code>VITE_SUPABASE_URL</code> と{' '}
-            <code>VITE_SUPABASE_ANON_KEY</code> を設定してください（<code>.env.example</code> 参照）。
+            {import.meta.env.PROD ? (
+              <>
+                本番（Vercel）では <code>.env</code> は使われません。ダッシュボードの{' '}
+                <strong>Settings → Environment Variables</strong> に{' '}
+                <code>VITE_SUPABASE_URL</code> と <code>VITE_SUPABASE_ANON_KEY</code> を追加し、
+                <strong>再デプロイ</strong>してください。
+              </>
+            ) : (
+              <>
+                開発時はプロジェクト直下の <code>.env</code> に <code>VITE_SUPABASE_URL</code> と{' '}
+                <code>VITE_SUPABASE_ANON_KEY</code> を設定してください（<code>.env.example</code> 参照）。
+              </>
+            )}
           </Alert>
         )}
         {err && (

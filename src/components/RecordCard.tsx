@@ -3,11 +3,11 @@ import { Card, CardActionArea, CardContent, Typography, Chip, Stack, Box, useThe
 import type { Record } from '../types';
 import { brandGradients } from '../theme/appTheme';
 
-/** 回転数に応じたアクセント色（一覧・サマリー共通・宝石調） */
+/** 回転数に応じたアクセント色（赤の濃淡でランク感を出す） */
 export function getRotationAccentColor(n: number): string {
-  if (n >= 20) return '#059669';
-  if (n >= 15) return '#d97706';
-  return '#e11d48';
+  if (n >= 20) return '#991b1b';
+  if (n >= 15) return '#dc2626';
+  return '#f87171';
 }
 
 const cardShellSx = {

@@ -1,4 +1,3 @@
-import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider, CssBaseline } from '@mui/material';
 import { appTheme } from './theme/appTheme';
@@ -7,6 +6,7 @@ import { HomeScreen } from './screens/HomeScreen';
 import { RecordScreen } from './screens/RecordScreen';
 import { FilterScreen } from './screens/FilterScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
+import { RankingScreen } from './screens/RankingScreen';
 import { RecordDetailScreen } from './screens/RecordDetailScreen';
 import { RecordEditScreen } from './screens/RecordEditScreen';
 import { StoreDetailScreen } from './screens/StoreDetailScreen';
@@ -33,6 +33,7 @@ export default function App() {
             <Route element={<MainLayout />}>
               <Route path="/home" element={<HomeScreen />} />
               <Route path="/record" element={<RecordScreen />} />
+              <Route path="/ranking" element={<RankingScreen />} />
               <Route path="/filter" element={<FilterScreen />} />
               <Route path="/profile" element={<ProfileScreen />} />
             </Route>

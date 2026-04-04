@@ -18,8 +18,8 @@ body {
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  background: linear-gradient(168deg, #ede9fe 0%, #e4e0f4 14%, #eef0f5 38%, #e8f4f2 72%, #f2f0f8 100%);
-  background-color: #e8eaf0;
+  background: linear-gradient(175deg, #fff5f5 0%, #fafafa 22%, #f5f5f5 55%, #fafafa 100%);
+  background-color: #fafafa;
   -webkit-tap-highlight-color: transparent;
 }
 

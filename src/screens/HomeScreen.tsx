@@ -175,7 +175,7 @@ export const HomeScreen: React.FC = () => {
               aria-label="絞り込み条件を設定"
               onClick={() => navigate('/filter')}
               startIcon={
-                <Badge color="secondary" variant="dot" invisible={!filterActive}>
+                <Badge color="error" variant="dot" invisible={!filterActive}>
                   <TuneIcon />
                 </Badge>
               }
@@ -199,11 +199,11 @@ export const HomeScreen: React.FC = () => {
               borderRadius: 2,
               overflow: 'hidden',
               border: '1px solid',
-              borderColor: 'rgba(124, 58, 237, 0.2)',
+              borderColor: 'rgba(185, 28, 28, 0.2)',
               background:
-                'linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 245, 255, 0.65) 45%, rgba(240, 253, 250, 0.4) 100%)',
+                'linear-gradient(165deg, #ffffff 0%, rgba(255, 245, 245, 0.9) 50%, #fafafa 100%)',
               boxShadow:
-                '0 0 0 1px rgba(124, 58, 237, 0.06), 0 10px 40px rgba(76, 29, 149, 0.1), 0 4px 16px rgba(13, 148, 136, 0.06)',
+                '0 0 0 1px rgba(10, 10, 10, 0.04), 0 10px 36px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(185, 28, 28, 0.08)',
             }}
           >
             <Tabs
@@ -229,13 +229,13 @@ export const HomeScreen: React.FC = () => {
               <Stack spacing={0.25} sx={{ px: 0.5, mb: 1 }}>
                 <Typography variant="caption" component="div" color="text.secondary" sx={{ lineHeight: 1.5 }}>
                   <Box component="span" sx={{ color: 'primary.main', fontWeight: 700 }}>
-                    紫
+                    赤
                   </Box>
                   の点＝記録あり
                 </Typography>
                 <Typography variant="caption" component="div" color="text.secondary" sx={{ lineHeight: 1.5 }}>
                   <Box component="span" sx={{ color: 'secondary.main', fontWeight: 700 }}>
-                    緑
+                    黒
                   </Box>
                   の点＝メモあり
                 </Typography>
@@ -288,13 +288,13 @@ export const HomeScreen: React.FC = () => {
               mt: 0.5,
               letterSpacing: '-0.02em',
               fontWeight: 700,
-              color: '#312e81',
+              color: '#0a0a0a',
             }}
           >
             <Box
               component="span"
               sx={{
-                background: 'linear-gradient(110deg, #4c1d95 0%, #6d28d9 40%, #0d9488 95%)',
+                background: 'linear-gradient(110deg, #0a0a0a 0%, #7f1d1d 40%, #b91c1c 95%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
@@ -320,10 +320,10 @@ export const HomeScreen: React.FC = () => {
                 mb: 2,
                 borderRadius: 2,
                 border: '1px solid',
-                borderColor: 'rgba(124, 58, 237, 0.22)',
+                borderColor: 'rgba(185, 28, 28, 0.2)',
                 background:
-                  'linear-gradient(128deg, rgba(124, 58, 237, 0.09) 0%, rgba(255, 255, 255, 0.95) 48%, rgba(20, 184, 166, 0.08) 100%)',
-                boxShadow: '0 6px 28px rgba(76, 29, 149, 0.08)',
+                  'linear-gradient(128deg, rgba(185, 28, 28, 0.06) 0%, #ffffff 50%, #fafafa 100%)',
+                boxShadow: '0 6px 24px rgba(0, 0, 0, 0.06)',
               }}
             >
               <Typography
@@ -331,7 +331,7 @@ export const HomeScreen: React.FC = () => {
                 sx={{
                   fontWeight: 700,
                   letterSpacing: '0.12em',
-                  background: 'linear-gradient(90deg, #5b21b6 0%, #0d9488 100%)',
+                  background: 'linear-gradient(90deg, #0a0a0a 0%, #b91c1c 100%)',
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                   backgroundClip: 'text',

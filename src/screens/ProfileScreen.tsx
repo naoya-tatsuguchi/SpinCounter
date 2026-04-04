@@ -98,10 +98,10 @@ export const ProfileScreen: React.FC = () => {
             p: 2,
             mb: 2.5,
             border: '1px solid',
-            borderColor: 'rgba(124, 58, 237, 0.18)',
+            borderColor: 'rgba(185, 28, 28, 0.18)',
             background:
-              'linear-gradient(135deg, rgba(124, 58, 237, 0.06) 0%, rgba(255, 255, 255, 0.98) 55%, rgba(20, 184, 166, 0.05) 100%)',
-            boxShadow: '0 8px 32px rgba(76, 29, 149, 0.09)',
+              'linear-gradient(135deg, rgba(185, 28, 28, 0.05) 0%, #ffffff 55%, #fafafa 100%)',
+            boxShadow: '0 8px 28px rgba(0, 0, 0, 0.07)',
           }}
         >
           <Typography
@@ -109,7 +109,7 @@ export const ProfileScreen: React.FC = () => {
             sx={{
               fontWeight: 700,
               letterSpacing: '0.1em',
-              background: 'linear-gradient(90deg, #5b21b6 0%, #0d9488 100%)',
+              background: 'linear-gradient(90deg, #0a0a0a 0%, #b91c1c 100%)',
               WebkitBackgroundClip: 'text',
               WebkitTextFillColor: 'transparent',
               backgroundClip: 'text',

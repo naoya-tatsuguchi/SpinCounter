@@ -62,17 +62,17 @@ export const RegisterScreen: React.FC = () => {
           sx={{
             p: { xs: 2.5, sm: 3 },
             border: '1px solid',
-            borderColor: 'rgba(124, 58, 237, 0.22)',
+            borderColor: 'rgba(185, 28, 28, 0.22)',
             background:
-              'linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 245, 255, 0.5) 50%, rgba(240, 253, 250, 0.35) 100%)',
-            boxShadow: '0 12px 48px rgba(76, 29, 149, 0.12), 0 4px 16px rgba(13, 148, 136, 0.06)',
+              'linear-gradient(160deg, #ffffff 0%, rgba(255, 245, 245, 0.85) 50%, #fafafa 100%)',
+            boxShadow: '0 12px 40px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(185, 28, 28, 0.08)',
           }}
         >
         <Typography
           variant="h5"
           gutterBottom
           sx={{
-            background: 'linear-gradient(115deg, #4c1d95 0%, #6d28d9 50%, #0d9488 100%)',
+            background: 'linear-gradient(115deg, #0a0a0a 0%, #7f1d1d 45%, #b91c1c 100%)',
             WebkitBackgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
             backgroundClip: 'text',

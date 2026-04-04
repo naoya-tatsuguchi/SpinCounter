@@ -4,11 +4,12 @@ import { Box, Paper, BottomNavigation, BottomNavigationAction } from '@mui/mater
 import {
   ViewList as ViewListIcon,
   AddCircle as AddCircleIcon,
+  EmojiEvents as EmojiEventsIcon,
   Star as StarIcon,
 } from '@mui/icons-material';
 import { BOTTOM_NAV_HEIGHT_PX } from '../theme/appTheme';
 
-const tabPaths = ['/home', '/record', '/profile'] as const;
+const tabPaths = ['/home', '/record', '/ranking', '/profile'] as const;
 
 const mainBottomPad = `calc(${BOTTOM_NAV_HEIGHT_PX}px + env(safe-area-inset-bottom, 0px) + 12px)`;
 
@@ -67,6 +68,7 @@ export const MainLayout: React.FC = () => {
         >
           <BottomNavigationAction label="履歴" icon={<ViewListIcon />} />
           <BottomNavigationAction label="記録" icon={<AddCircleIcon />} />
+          <BottomNavigationAction label="ランキング" icon={<EmojiEventsIcon />} />
           <BottomNavigationAction label="お気に入り" icon={<StarIcon />} />
         </BottomNavigation>
       </Paper>

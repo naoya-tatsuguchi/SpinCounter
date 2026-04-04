@@ -3,27 +3,27 @@ import { createTheme } from '@mui/material/styles';
 /** 下部ナビのベース高さ（MUI BottomNavigation 既定に合わせる） */
 export const BOTTOM_NAV_HEIGHT_PX = 56;
 
-/** 画面・コンポーネントで共有可能なブランド用グラデーション */
+/** 赤・白・黒ベースのブランド用グラデーション */
 export const brandGradients = {
   pageBg:
-    'linear-gradient(168deg, #ede9fe 0%, #e4e0f4 14%, #eef0f5 38%, #e8f4f2 72%, #f2f0f8 100%)',
+    'linear-gradient(175deg, #fff5f5 0%, #fafafa 22%, #f5f5f5 55%, #fafafa 100%)',
   appBar:
-    'linear-gradient(120deg, rgba(124, 58, 237, 0.12) 0%, rgba(255, 255, 255, 0.94) 42%, rgba(20, 184, 166, 0.08) 100%)',
+    'linear-gradient(115deg, rgba(185, 28, 28, 0.08) 0%, rgba(255, 255, 255, 0.97) 45%, rgba(250, 250, 250, 0.98) 100%)',
   bottomNav:
-    'linear-gradient(0deg, rgba(255, 255, 255, 0.97) 0%, rgba(245, 243, 255, 0.92) 55%, rgba(236, 253, 245, 0.55) 100%)',
+    'linear-gradient(0deg, #ffffff 0%, #fafafa 100%)',
   primaryButton:
-    'linear-gradient(148deg, #8b5cf6 0%, #6d28d9 38%, #5b21b6 72%, #4c1d95 100%)',
+    'linear-gradient(152deg, #dc2626 0%, #b91c1c 45%, #991b1b 100%)',
   primaryButtonHover:
-    'linear-gradient(148deg, #9333ea 0%, #7c3aed 40%, #6d28d9 75%, #5b21b6 100%)',
-  accentBar: 'linear-gradient(180deg, #8b5cf6 0%, #6366f1 45%, #14b8a6 100%)',
-  tabStrip: 'linear-gradient(90deg, rgba(124, 58, 237, 0.1) 0%, rgba(99, 102, 241, 0.06) 50%, rgba(20, 184, 166, 0.09) 100%)',
+    'linear-gradient(152deg, #ef4444 0%, #dc2626 50%, #b91c1c 100%)',
+  accentBar: 'linear-gradient(180deg, #dc2626 0%, #991b1b 55%, #0a0a0a 100%)',
+  tabStrip: 'linear-gradient(90deg, rgba(185, 28, 28, 0.08) 0%, rgba(10, 10, 10, 0.04) 100%)',
 } as const;
 
-/** メイン画面の AppBar タイトル用グラデーションテキスト */
+/** AppBar タイトル用（黒→赤のグラデーションテキスト） */
 export const screenTitleGradientSx = {
   fontWeight: 700,
   letterSpacing: '-0.03em',
-  background: 'linear-gradient(120deg, #4c1d95 0%, #7c3aed 55%, #0d9488 100%)',
+  background: 'linear-gradient(115deg, #0a0a0a 0%, #450a0a 35%, #b91c1c 85%, #dc2626 100%)',
   WebkitBackgroundClip: 'text',
   WebkitTextFillColor: 'transparent',
   backgroundClip: 'text',
@@ -33,38 +33,38 @@ export const appTheme = createTheme({
   palette: {
     mode: 'light',
     primary: {
-      main: '#6d28d9',
-      light: '#8b5cf6',
-      dark: '#4c1d95',
+      main: '#b91c1c',
+      light: '#ef4444',
+      dark: '#7f1d1d',
       contrastText: '#ffffff',
     },
     secondary: {
-      main: '#0d9488',
-      light: '#14b8a6',
-      dark: '#0f766e',
+      main: '#171717',
+      light: '#404040',
+      dark: '#0a0a0a',
       contrastText: '#ffffff',
     },
-    error: { main: '#dc2626' },
+    error: { main: '#b91c1c' },
     info: {
-      main: '#6366f1',
-      light: '#818cf8',
-      dark: '#4338ca',
+      main: '#525252',
+      light: '#737373',
+      dark: '#262626',
     },
     background: {
-      default: '#e8eaf0',
+      default: '#fafafa',
       paper: '#ffffff',
     },
-    divider: 'rgba(76, 29, 149, 0.1)',
+    divider: 'rgba(10, 10, 10, 0.1)',
     text: {
-      primary: '#1e1b4b',
-      secondary: '#64748b',
+      primary: '#0a0a0a',
+      secondary: '#525252',
     },
   },
-  shape: { borderRadius: 16 },
+  shape: { borderRadius: 14 },
   typography: {
     fontFamily: '"Noto Sans JP", "Roboto", "Helvetica", "Arial", sans-serif',
-    h5: { fontWeight: 700, letterSpacing: '-0.02em', color: '#312e81' },
-    h6: { fontWeight: 600, fontSize: '1.125rem', letterSpacing: '-0.02em', color: '#312e81' },
+    h5: { fontWeight: 700, letterSpacing: '-0.02em', color: '#0a0a0a' },
+    h6: { fontWeight: 600, fontSize: '1.125rem', letterSpacing: '-0.02em', color: '#0a0a0a' },
     subtitle1: { fontWeight: 600, letterSpacing: '-0.01em' },
     subtitle2: { fontWeight: 600 },
     body2: { lineHeight: 1.55 },
@@ -81,7 +81,7 @@ export const appTheme = createTheme({
           overflowX: 'hidden',
           WebkitTapHighlightColor: 'transparent',
           background: brandGradients.pageBg,
-          backgroundColor: '#e8eaf0',
+          backgroundColor: '#fafafa',
         },
         '#root': {
           minHeight: '100vh',
@@ -97,11 +97,11 @@ export const appTheme = createTheme({
         root: ({ theme }) => ({
           paddingTop: 'env(safe-area-inset-top, 0px)',
           background: brandGradients.appBar,
-          backgroundColor: 'rgba(255, 255, 255, 0.9)',
+          backgroundColor: 'rgba(255, 255, 255, 0.94)',
           backdropFilter: 'saturate(180%) blur(16px)',
           WebkitBackdropFilter: 'saturate(180%) blur(16px)',
           borderBottom: `1px solid ${theme.palette.divider}`,
-          boxShadow: '0 4px 24px rgba(76, 29, 149, 0.06)',
+          boxShadow: '0 4px 20px rgba(10, 10, 10, 0.06)',
         }),
       },
     },
@@ -129,7 +129,7 @@ export const appTheme = createTheme({
           backgroundImage: 'none',
         },
         outlined: {
-          borderColor: 'rgba(124, 58, 237, 0.12)',
+          borderColor: 'rgba(10, 10, 10, 0.12)',
         },
       },
     },
@@ -138,10 +138,10 @@ export const appTheme = createTheme({
         root: ({ theme, ownerState }) => ({
           borderRadius: theme.shape.borderRadius,
           ...(ownerState.variant === 'outlined' && {
-            boxShadow: '0 4px 22px rgba(76, 29, 149, 0.08), 0 1px 3px rgba(15, 23, 42, 0.04)',
-            borderColor: 'rgba(124, 58, 237, 0.14)',
+            boxShadow: '0 4px 20px rgba(10, 10, 10, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04)',
+            borderColor: 'rgba(185, 28, 28, 0.15)',
             background:
-              'linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(250, 245, 255, 0.35) 50%, rgba(240, 253, 250, 0.25) 100%)',
+              'linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 250, 250, 0.5) 100%)',
           }),
         }),
       },
@@ -161,25 +161,25 @@ export const appTheme = createTheme({
         },
         containedPrimary: {
           background: brandGradients.primaryButton,
-          boxShadow: '0 4px 18px rgba(109, 40, 217, 0.38)',
+          boxShadow: '0 4px 18px rgba(185, 28, 28, 0.35)',
           '&:hover': {
             background: brandGradients.primaryButtonHover,
-            boxShadow: '0 6px 26px rgba(91, 33, 182, 0.45)',
+            boxShadow: '0 6px 24px rgba(185, 28, 28, 0.42)',
           },
         },
         outlinedPrimary: {
           borderWidth: 1.5,
-          borderColor: 'rgba(109, 40, 217, 0.45)',
-          color: '#5b21b6',
+          borderColor: 'rgba(185, 28, 28, 0.5)',
+          color: '#991b1b',
           '&:hover': {
-            borderColor: '#6d28d9',
-            backgroundColor: 'rgba(124, 58, 237, 0.06)',
+            borderColor: '#b91c1c',
+            backgroundColor: 'rgba(185, 28, 28, 0.06)',
           },
         },
         textPrimary: {
-          color: '#5b21b6',
+          color: '#b91c1c',
           '&:hover': {
-            backgroundColor: 'rgba(124, 58, 237, 0.08)',
+            backgroundColor: 'rgba(185, 28, 28, 0.08)',
           },
         },
       },
@@ -189,7 +189,7 @@ export const appTheme = createTheme({
         root: {
           borderRadius: 12,
           '&:hover': {
-            backgroundColor: 'rgba(124, 58, 237, 0.08)',
+            backgroundColor: 'rgba(185, 28, 28, 0.08)',
           },
         },
       },
@@ -198,17 +198,17 @@ export const appTheme = createTheme({
       styleOverrides: {
         root: ({ theme }) => ({
           borderRadius: 12,
-          backgroundColor: 'rgba(255, 255, 255, 0.92)',
+          backgroundColor: 'rgba(255, 255, 255, 0.95)',
           transition: theme.transitions.create(['border-color', 'box-shadow'], {
             duration: theme.transitions.duration.shorter,
           }),
           '&:hover .MuiOutlinedInput-notchedOutline': {
-            borderColor: 'rgba(109, 40, 217, 0.35)',
+            borderColor: 'rgba(185, 28, 28, 0.35)',
           },
           '&.Mui-focused .MuiOutlinedInput-notchedOutline': {
             borderWidth: '1.5px',
             borderColor: theme.palette.primary.main,
-            boxShadow: `0 0 0 3px ${theme.palette.primary.main}22`,
+            boxShadow: `0 0 0 3px rgba(185, 28, 28, 0.18)`,
           },
         }),
         input: {
@@ -251,7 +251,7 @@ export const appTheme = createTheme({
         indicator: {
           height: 3,
           borderRadius: '3px 3px 0 0',
-          background: 'linear-gradient(90deg, #7c3aed 0%, #14b8a6 100%)',
+          background: 'linear-gradient(90deg, #b91c1c 0%, #0a0a0a 100%)',
         },
       },
     },
@@ -262,30 +262,33 @@ export const appTheme = createTheme({
           paddingBottom: 'env(safe-area-inset-bottom, 0px)',
           minHeight: `calc(${BOTTOM_NAV_HEIGHT_PX}px + env(safe-area-inset-bottom, 0px))`,
           background: brandGradients.bottomNav,
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
+          backgroundColor: 'rgba(255, 255, 255, 0.98)',
           backdropFilter: 'saturate(180%) blur(16px)',
           WebkitBackdropFilter: 'saturate(180%) blur(16px)',
           borderTop: `1px solid ${theme.palette.divider}`,
-          boxShadow: '0 -6px 28px rgba(76, 29, 149, 0.07)',
+          boxShadow: '0 -4px 24px rgba(10, 10, 10, 0.06)',
         }),
       },
     },
     MuiBottomNavigationAction: {
       styleOverrides: {
         root: ({ theme }) => ({
-          minWidth: 56,
-          maxWidth: 160,
+          minWidth: 0,
+          maxWidth: 'none',
+          flex: 1,
           paddingTop: 6,
+          paddingLeft: 4,
+          paddingRight: 4,
           color: theme.palette.text.secondary,
           '&.Mui-selected': {
-            color: theme.palette.primary.dark,
+            color: theme.palette.primary.main,
           },
         }),
         label: {
-          fontSize: '0.7rem',
+          fontSize: '0.65rem',
           fontWeight: 500,
           '&.Mui-selected': {
-            fontSize: '0.7rem',
+            fontSize: '0.65rem',
             fontWeight: 700,
           },
         },
@@ -294,11 +297,11 @@ export const appTheme = createTheme({
     MuiDialog: {
       styleOverrides: {
         paper: {
-          borderRadius: 18,
+          borderRadius: 16,
           margin: 'max(16px, env(safe-area-inset-left, 0px))',
           maxHeight: 'min(90vh, calc(100% - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px))',
-          border: '1px solid rgba(124, 58, 237, 0.1)',
-          boxShadow: '0 24px 64px rgba(76, 29, 149, 0.15)',
+          border: '1px solid rgba(10, 10, 10, 0.1)',
+          boxShadow: '0 24px 64px rgba(0, 0, 0, 0.12)',
         },
       },
     },
@@ -307,7 +310,7 @@ export const appTheme = createTheme({
         root: {
           borderRadius: 10,
           fontWeight: 600,
-          boxShadow: '0 2px 8px rgba(15, 23, 42, 0.12)',
+          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
         },
       },
     },
